@@ -76,11 +76,13 @@ def validate_invoice_payload(
         errors.append("invoice_date is required and must be non-empty")
     elif not _ISO_DATE_RE.match(invoice_date):
         errors.append(f"invoice_date must be a valid ISO date (YYYY-MM-DD), got '{invoice_date}'")
+        invoice_date = None 
     else:
         try:
             date.fromisoformat(invoice_date)
         except ValueError:
             errors.append(f"invoice_date is not a valid calendar date: '{invoice_date}'")
+            invoice_date = None
 
     currency_raw = _clean_str(raw_payload.get("currency"))
     currency: str | None = currency_raw
